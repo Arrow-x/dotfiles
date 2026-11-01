@@ -13,26 +13,13 @@ local browser = "brave-origin"
 local mainMod = "SUPER"
 
 --------------------------------------------------------------------------------
--- Monitors Configuration
---------------------------------------------------------------------------------
-if not pcall(require, "monitors") then
-	hl.monitor({
-		output = "HDMI-A-1",
-		mode = "1920x1080@165.0",
-		position = "0x0",
-		scale = "1.0",
-		bitdepth = 10,
-	})
-end
-
---------------------------------------------------------------------------------
 -- General Configuration Settings
 --------------------------------------------------------------------------------
 hl.config({
+	render = { cm_auto_hdr = false },
 	ecosystem = {
 		no_update_news = true,
 	},
-
 	input = {
 		kb_options = "caps:swapescape,grp:alt_shift_toggle",
 		kb_layout = "us,ara",
@@ -320,5 +307,5 @@ hl.bind(mainMod .. " + ALT + J", hl.dsp.window.resize({ x = 0, y = 80, relative 
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }), { mouse = true })
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }), { mouse = true })
 
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true, drag = true })
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { drag = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
