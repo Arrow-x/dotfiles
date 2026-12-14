@@ -1,0 +1,4 @@
+#!/bin/sh
+name="$1"
+epub_name="${name%.*}"".epub"
+pandoc -f html-native_divs -t epub3 --split-level=2 --toc -o "$epub_name" "$name"
