@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Pathfinder: Wrath of the Righteous
+Comment=Pathfinder: Wrath of the Righteous
+Exec=bottles-cli run -b "Gaming" -p "Pathfinder: Wrath of the Righteous"
+Icon=/home/arrow-x/.local/share/bottles/bottles/Gaming/icons/Pathfinder: Wrath of the Righteous.png
+Terminal=false
+Type=Application
+Categories=Game;
+StartupNotify=true

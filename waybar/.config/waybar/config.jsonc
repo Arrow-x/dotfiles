@@ -68,7 +68,7 @@
 
     "tray": {
         "icon-size": 19,
-        "tooltip": false,
+        "tooltip": true,
         "spacing": 10
     },
     "clock": {
