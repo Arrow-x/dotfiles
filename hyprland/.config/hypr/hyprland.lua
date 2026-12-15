@@ -146,9 +146,9 @@ hl.window_rule({ match = { float = false, workspace = "f[1]" }, border_size = 0,
 hl.window_rule({ match = { class = ".*" }, persistent_size = true })
 
 hl.window_rule({ match = { class = "^(t_newsraft)$" }, float = true, size = "1400 900", center = true })
-hl.window_rule({ match = { class = "^(t_cmus)$" }, float = true, size = "1400 900" })
+hl.window_rule({ match = { class = "^(t_cmus)$" }, float = true, size = "1400 900", center = true })
 hl.window_rule({ match = { class = "^(deadbeef)$" }, float = true, size = "1400 900", center = true })
-hl.window_rule({ match = { class = "^(t_lf)$" }, float = true, size = "1400 900" })
+hl.window_rule({ match = { class = "^(t_lf)$" }, float = true, size = "1400 900", center = true })
 hl.window_rule({ match = { class = "^(t_yazi)$" }, float = true, size = "1400 900", center = true })
 hl.window_rule({ match = { class = "^(t_btop)$" }, float = true, size = "1400 900", center = true })
 hl.window_rule({ match = { class = "^(t_cht.sh)$" }, float = true, size = "1400 900", center = true })
@@ -164,6 +164,7 @@ hl.window_rule({ match = { class = "^(Godot|org.godotengine.Editor)$" }, float =
 hl.window_rule({ match = { class = "^(t_drop)$" }, float = true, size = "1910 500", move = "5 2" })
 hl.window_rule({ match = { class = "^(t_fzf_menu)$" }, float = true, size = "1910 500", move = "5 2" })
 hl.window_rule({ match = { class = "^(galculator)$" }, float = true, size = "406 355", center = true })
+hl.window_rule({ match = { class = "^(qalculate-gtk)$" }, float = true, size = "406 355", center = true })
 hl.window_rule({ match = { class = "^(Nsxiv)$" }, tile = true })
 
 hl.window_rule({ match = { class = "^(footclient|kitty)$" }, workspace = "1" })
@@ -307,5 +308,9 @@ hl.bind(mainMod .. " + ALT + J", hl.dsp.window.resize({ x = 0, y = 80, relative 
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }), { mouse = true })
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }), { mouse = true })
 
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { drag = true })
+-- ALT + LMB: Move a window by dragging more than 10px.
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+-- ALT + LMB (click): Floats a window by clicking
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.float(), { click = true })
+-- ALT + LMB: Resizes a window by dragging
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
